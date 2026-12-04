@@ -1,0 +1,7 @@
+MySQL Database Backup AssignmentTask A: Creating a Complete Database Backup (sales)
+Commandmysqldump -u root -p --single-transaction --routines --triggers --events sales > sales_backup.sqlExplanation & Importance of Regular Backups
+This command exports a complete logical backup of the sales database into sales_backup.sql using root (-u root), prompts securely for the password (-p), takes a consistent InnoDB read snapshot without blocking reads (--single-transaction), and includes stored routines, triggers, and scheduled events (--routines --triggers --events).
+
+Regular backups protect against accidental data loss (DELETE/UPDATE mistakes or failed migrations), hardware or storage failures, and ransomware or security incidents. They also give you a safe recovery baseline for testing schema changes and meeting operational recovery goals.Task B: Backing Up All Databases Before Server Migration
+Commandmysqldump -u root -p --all-databases --single-transaction --routines --triggers --events > all_databases_backup.sqlWhy Backing Up All Databases Is Important Before Migration
+Backing up every database (--all-databases) before migrating to another server safeguards all schemas, tables, rows, routines, triggers, events, and server system metadata in one complete snapshot. It prevents data loss during transfer, provides a reliable rollback point if migration or compatibility issues occur, and lets you verify that all databases and objects were imported accurately on the destination server.
